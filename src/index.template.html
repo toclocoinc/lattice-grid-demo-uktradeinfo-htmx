@@ -10,8 +10,12 @@
     />
     <link rel="icon" href="data:," />
     <!-- index.html is written by tools/render-fragments.mjs from src/index.template.html. Edit the template. -->
-    <link rel="stylesheet" href="https://cdn.latticegrid.dev/lattice-grid@1.111.8/lattice-grid.min.css?v=20261023a" />
-    <link rel="stylesheet" href="./styles.css?v=20261023a" />
+    <!-- The one place the grid version lives: change BASE, nothing else. -->
+    <script>
+      var BASE = 'https://cdn.latticegrid.dev/lattice-grid@1.123.3/', STAMP = '20261116d';
+      document.write('<link rel="stylesheet" href="' + BASE + 'lattice-grid.min.css?v=' + STAMP + '" />');
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261116d" />
     <!-- htmx's default history config: grid 1.83.0's snapshot-size fix (BACKLOG-1597) keeps a hydrated
          month's snapshot under quota, so back and forward now restore the cached page rather than
          reloading it. No override needed; see the README under "What this page cannot do". -->
@@ -65,7 +69,7 @@
 
     <footer class="foot">
       <p class="limits">
-        What this page cannot do yet, with grid 1.83.0: chapters 01 to 09 show as 1 to 9; the table has no
+        What this page cannot do yet: chapters 01 to 09 show as 1 to 9; the table has no
         group subtotals.
         <a href="https://github.com/toclocoinc/lattice-grid-demo-uktradeinfo-htmx#what-this-page-cannot-do">Why</a>.
       </p>
@@ -76,7 +80,7 @@
         Values are the <!--PARTNER_COUNT--> largest partners only, so they sit below HMRC's headline totals.
       </p>
       <p>
-        Built with <a href="https://www.latticegrid.dev/docs/">Lattice Grid</a> 1.111.8 (<code>modules/htmx</code>) and htmx 2.0.11.
+        Built with <a href="https://www.latticegrid.dev/docs/">Lattice Grid</a> (<code>modules/htmx</code>) and htmx.
         <a href="https://github.com/toclocoinc/lattice-grid-demo-uktradeinfo-htmx">Source</a> ·
         <a href="https://toclocoinc.github.io/lattice-grid-demo-uktradeinfo/">the same data kept in the browser</a>.
       </p>
@@ -87,10 +91,12 @@
       autoInit) and registers the htmx lifecycle listeners as it loads, so it is loaded instead of the core
       bundle, not beside it. charts extends the LatticeGrid global; kpi leaves LatticeGridKPI.
     -->
-    <script src="https://cdn.latticegrid.dev/lattice-grid@1.111.8/modules/htmx.min.js?v=20261023a"></script>
-    <script src="https://cdn.latticegrid.dev/lattice-grid@1.111.8/modules/charts.min.js?v=20261023a"></script>
-    <script src="https://cdn.latticegrid.dev/lattice-grid@1.111.8/modules/kpi.min.js?v=20261023a"></script>
-    <script src="./src/licence.js?v=20261023a"></script>
-    <script src="./main.js?v=20261023a"></script>
+    <script>
+      ['htmx', 'charts', 'kpi'].forEach(function (m) {
+        document.write('<script src="' + BASE + 'modules/' + m + '.min.js?v=' + STAMP + '"><' + '/script>');
+      });
+    </script>
+    <script src="./src/licence.js?v=20261116d"></script>
+    <script src="./main.js?v=20261116d"></script>
   </body>
 </html>
